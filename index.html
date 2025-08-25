@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ANIMAGENT 2000 - EPIC RETRO ANIMATIONS</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(45deg, #000033, #000066, #000099, #0000cc);
+            background-size: 400% 400%;
+            animation: gradientShift 8s ease-in-out infinite;
+            font-family: "Courier New", monospace;
+            color: #00ff00;
+            overflow: hidden;
+            height: 100vh;
+            cursor: crosshair;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .container {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .title {
+            font-size: 4rem;
+            font-weight: bold;
+            text-shadow: 
+                0 0 10px #00ff00,
+                0 0 20px #00ff00,
+                0 0 30px #00ff00,
+                0 0 40px #00ff00;
+            animation: titleGlow 2s ease-in-out infinite alternate;
+            margin-bottom: 2rem;
+            z-index: 10;
+        }
+
+        @keyframes titleGlow {
+            from { text-shadow: 0 0 10px #00ff00, 0 0 20px #00ff00, 0 0 30px #00ff00; }
+            to { text-shadow: 0 0 20px #00ff00, 0 0 30px #00ff00, 0 0 40px #00ff00, 0 0 50px #00ff00; }
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            color: #ffff00;
+            text-shadow: 0 0 10px #ffff00;
+            animation: subtitlePulse 3s ease-in-out infinite;
+            margin-bottom: 3rem;
+            z-index: 10;
+        }
+
+        @keyframes subtitlePulse {
+            0%, 100% { opacity: 0.7; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.1); }
+        }
+
+        .matrix-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .floating-elements {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: 5;
+        }
+
+        .floating-element {
+            position: absolute;
+            font-size: 2rem;
+            animation: float 6s ease-in-out infinite;
+            opacity: 0.6;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+
+        .cyber-button {
+            background: linear-gradient(45deg, #ff0066, #ff00ff);
+            border: 3px solid #00ffff;
+            color: white;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            box-shadow: 
+                0 0 20px #00ffff,
+                inset 0 0 20px rgba(255, 255, 255, 0.2);
+            animation: buttonPulse 2s ease-in-out infinite;
+            z-index: 10;
+            transition: all 0.3s ease;
+        }
+
+        .cyber-button:hover {
+            transform: scale(1.1);
+            box-shadow: 
+                0 0 30px #00ffff,
+                0 0 40px #ff00ff,
+                inset 0 0 30px rgba(255, 255, 255, 0.3);
+        }
+
+        @keyframes buttonPulse {
+            0%, 100% { box-shadow: 0 0 20px #00ffff, inset 0 0 20px rgba(255, 255, 255, 0.2); }
+            50% { box-shadow: 0 0 30px #00ffff, 0 0 40px #ff00ff, inset 0 0 30px rgba(255, 255, 255, 0.3); }
+        }
+
+        .scan-line {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #00ff00, transparent);
+            animation: scan 3s linear infinite;
+            z-index: 8;
+        }
+
+        @keyframes scan {
+            0% { top: 0; }
+            100% { top: 100%; }
+        }
+
+        .corner-decoration {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            border: 2px solid #00ff00;
+            z-index: 6;
+        }
+
+        .corner-decoration.top-left {
+            top: 20px;
+            left: 20px;
+            border-right: none;
+            border-bottom: none;
+        }
+
+        .corner-decoration.top-right {
+            top: 20px;
+            right: 20px;
+            border-left: none;
+            border-bottom: none;
+        }
+
+        .corner-decoration.bottom-left {
+            bottom: 20px;
+            left: 20px;
+            border-right: none;
+            border-top: none;
+        }
+
+        .corner-decoration.bottom-right {
+            bottom: 20px;
+            right: 20px;
+            border-left: none;
+            border-top: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #00ff00;
+            border-radius: 50%;
+            animation: particleFloat 4s linear infinite;
+        }
+
+        @keyframes particleFloat {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100px) scale(1); opacity: 0; }
+        }
+
+        .glitch-text {
+            animation: glitch 0.3s infinite;
+        }
+
+        @keyframes glitch {
+            0% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); }
+            40% { transform: translate(-2px, -2px); }
+            60% { transform: translate(2px, 2px); }
+            80% { transform: translate(2px, -2px); }
+            100% { transform: translate(0); }
+        }
+
+        .cyberpunk-trigger {
+            cursor: pointer;
+            color: #ff00ff;
+            text-shadow: 0 0 10px #ff00ff;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .cyberpunk-trigger:hover {
+            color: #00ffff;
+            text-shadow: 0 0 20px #00ffff, 0 0 30px #00ffff;
+            transform: scale(1.1);
+        }
+
+        .cyberpunk-trigger.active {
+            animation: cyberpunkPulse 0.5s ease-in-out infinite;
+        }
+
+        @keyframes cyberpunkPulse {
+            0%, 100% { 
+                color: #ff00ff; 
+                text-shadow: 0 0 10px #ff00ff, 0 0 20px #ff00ff;
+                transform: scale(1);
+            }
+            50% { 
+                color: #00ffff; 
+                text-shadow: 0 0 20px #00ffff, 0 0 40px #00ffff;
+                transform: scale(1.2);
+            }
+        }
+
+        .cyberpunk-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: radial-gradient(circle, transparent 30%, rgba(255, 0, 255, 0.1) 70%);
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .cyberpunk-overlay.active {
+            opacity: 1;
+        }
+
+        .hologram-effect {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                0deg,
+                transparent,
+                transparent 2px,
+                rgba(0, 255, 255, 0.1) 2px,
+                rgba(0, 255, 255, 0.1) 4px
+            );
+            animation: hologramScan 2s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes hologramScan {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(100%); }
+        }
+
+        .animated-computer {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            width: 300px;
+            height: 200px;
+            background: linear-gradient(45deg, #1a1a1a, #333);
+            border: 3px solid #00ff00;
+            border-radius: 10px;
+            box-shadow: 
+                0 0 30px #00ff00,
+                inset 0 0 20px rgba(0, 255, 0, 0.2);
+            z-index: 10000;
+            opacity: 0;
+            transition: all 0.5s ease;
+            pointer-events: none;
+        }
+
+        .animated-computer.active {
+            transform: translate(-50%, -50%) scale(1);
+            opacity: 1;
+        }
+
+        .computer-screen {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            right: 20px;
+            bottom: 60px;
+            background: #000;
+            border: 2px solid #00ff00;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .screen-content {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            bottom: 10px;
+            color: #00ff00;
+            font-family: "Courier New", monospace;
+            font-size: 12px;
+            line-height: 1.2;
+            white-space: pre-wrap;
+        }
+
+        .computer-keyboard {
+            position: absolute;
+            bottom: 15px;
+            left: 20px;
+            right: 20px;
+            height: 30px;
+            background: #222;
+            border: 1px solid #00ff00;
+            border-radius: 3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #00ff00;
+            font-size: 10px;
+        }
+
+        .computer-power {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 15px;
+            height: 15px;
+            background: #ff0000;
+            border-radius: 50%;
+            animation: powerBlink 1s ease-in-out infinite;
+        }
+
+        @keyframes powerBlink {
+            0%, 100% { background: #ff0000; box-shadow: 0 0 10px #ff0000; }
+            50% { background: #00ff00; box-shadow: 0 0 15px #00ff00; }
+        }
+
+        .computer-bootup {
+            animation: bootup 3s ease-in-out;
+        }
+
+        @keyframes bootup {
+            0% { 
+                transform: translate(-50%, -50%) scale(0) rotate(180deg);
+                opacity: 0;
+            }
+            50% { 
+                transform: translate(-50%, -50%) scale(1.2) rotate(0deg);
+                opacity: 1;
+            }
+            100% { 
+                transform: translate(-50%, -50%) scale(1) rotate(0deg);
+                opacity: 1;
+            }
+        }
+
+        .screen-glitch {
+            animation: screenGlitch 0.2s ease-in-out infinite;
+        }
+
+        @keyframes screenGlitch {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-2px); }
+            75% { transform: translateX(2px); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Cyberpunk overlay -->
+    <div class="cyberpunk-overlay" id="cyberpunkOverlay">
+        <div class="hologram-effect"></div>
+    </div>
+
+    <!-- Animated Computer -->
+    <div class="animated-computer" id="animatedComputer">
+        <div class="computer-power"></div>
+        <div class="computer-screen">
+            <div class="screen-content" id="screenContent">
+                BOOTING UP...
+            </div>
+        </div>
+        <div class="computer-keyboard">
+            CYBERPUNK TERMINAL v2.0
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Matrix background -->
+        <canvas id="matrixCanvas" class="matrix-bg"></canvas>
+        
+        <!-- Scan line effect -->
+        <div class="scan-line"></div>
+        
+        <!-- Corner decorations -->
+        <div class="corner-decoration top-left"></div>
+        <div class="corner-decoration top-right"></div>
+        <div class="corner-decoration bottom-left"></div>
+        <div class="corner-decoration bottom-right"></div>
+        
+        <!-- Floating elements -->
+        <div class="floating-elements" id="floatingElements"></div>
+        
+        <!-- Main content -->
+        <h1 class="title">ANIMAGENT 2000</h1>
+        <p class="subtitle">EPIC RETRO ANIMATIONS • <span class="cyberpunk-trigger" onclick="activateCyberpunk()">CYBERPUNK STYLE</span> • 2000s VIBE</p>
+        <button class="cyber-button" onclick="enterMatrix()">ENTER THE MATRIX</button>
+    </div>
+
+    <script src="retro-animation.js"></script>
+</body>
+</html>
